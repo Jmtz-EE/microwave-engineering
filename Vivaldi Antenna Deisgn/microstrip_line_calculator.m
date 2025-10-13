@@ -1,2 +1,2 @@
 %Microstrip Line Calculator 
-Z0 = 50;
+%For determining width a lenght

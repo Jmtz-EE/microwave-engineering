@@ -1,38 +1,46 @@
 clc; clear; close all;
-%vivaldi design 
-%dielectric material
-%RO4003C
-dk1 = 3.38; %+/- 0.05 
-dw1 = [203 305 406 508 813 1524] * 1e-6;
-%RO4350B
-dk2 = 3.48; % +/- 0.05 sidenote ()
-dk2Eff = (dk2 + 1) / 2; 
+%#ok<*NOPTS>
+%Constants
+c = 299792458;
+u0 = 4*pi*10^-7;
+e0 = 8.8541878128*e-12
+%Vivaldi Antenna Design
+%dielectric material FR4
+dk = 4.6;
+dielectric_width = [] * 1e-6;
+dk_effective = 
+lossTangent = 
 % Calculate the dimensions for a cavity Vivaldi 
-f = (150:50:450)* 1e6;
-c = 3 * 10^8;
+f = (500:100:1500)* 1e6;
 lambda = c./f; 
-taperLDraft = lambda(1);
-wmax1 = lambda(4) * (1 / sqrt(dk1));
-wmax2 = (lambda(1) * 1 / sqrt(dk1) / 2);
-wmaxAvg = (wmax1 + wmax2) / 2;
-D = lambda(7) / (4 * sqrt(dk2Eff)); 
+taperLength = lambda(1); % using the assumption that L >= lambda @ f0
+
+%throat width calculation
+wmax1 = lambda(5) * (1/sqrt(dk));
+wmax2 = lamnda(1) * (1/(2*sqrt(dk)));
+
+%exponential taper 
+%y = +/-Ae^(px)
+wmin = lambda(10) * (1/sqrt(dk));
+A = wmin/2; %where wmin is the opening width 
+% p = taper rate 
 
 
-%Antenna Length 
 
 
 
-
-substrateThickness = dw1(4)
-antennaLength = 0
-mouthOpening = wmaxAvg
-throatWidth = 0
+wmaxAvg = 
+D = 
+substrateThickness = dielectric_width();
+antennaLength = 
+mouthOpening = 
+throatWidth = 
 throatLength =
-edgeOffset = 0
-cavityDiameter = D
-taperLength =taperLDraft
-taperRate = 0
-backWallOffset = 0
-microstripWidth = 0
-stubRadius = 0
-stubAngle = 0
+edgeOffset = 
+cavityDiameter = 
+taperLength 
+taperRate = 
+backWallOffset = 
+microstripWidth = 
+stubRadius = 
+stubAngle = 
