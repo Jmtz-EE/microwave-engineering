@@ -1,2 +1,2 @@
 %Microstrip Line Calculator 
-%For determining width a lenght
+%For determining width a length
