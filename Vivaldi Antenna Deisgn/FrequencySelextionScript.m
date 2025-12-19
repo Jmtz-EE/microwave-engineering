@@ -1,58 +1,26 @@
 clc; clear;
-%Lambda based frequency selection 
-%Constants
-c = 299792458;
-u0 = 4*pi*10^-7;
-e0 = 8.8541878128*1e-12;
-%Environment Parameters
-pipeDepth = 28; %inches
-pipeSize = 4.5 ; %inches outside diameter
-pipeSizeFtToMeters = pipeSize/12 * 0.3048 ; 
-%soilPermitivity  
-er = (2:1:26);
-%free space
-f = (100:100:2000)*10^6;
-lambda = c./f;
-ft = lambda ./ 0.3048;
-inch = ft .* 12;  
-%soil boundary
-velocityInSoil = c ./ (sqrt(er));
 
-%must calculate the wavelegnth based on the velocity of soil for all the
-%given permitivities at different frequencies
+% Constants
+c  = 299792458;
+mu0 = 4*pi*1e-7;
+eps0 = 8.8541878128e-12;
 
-%waveLengthInSoil = velocityInSoil(1) ./f etc and should sweep all
-%velocities(permetivities) for all F maybe a for loop
-i = 1; % row1
-j = 1; % colum1
-fNum = length(f);
-v = length(velocityInSoil);
-wavelengthInSoil = eye(v,fNum);% initilaze wiht the size of colums = permitivities/velocities
-%and rows is frequencies
-%for i >= v  (no maybe a while loop)
-if i <= v
-    while j <= fNum
+% Environment
+pipeDepth_in = 28;      % inches
+pipeSize_in  = 4.5;     % inches OD
 
-        wavelengthInSoil(i,j) = velocityInSoil(j) / f(j)
-        j =j+1;
+% Sweeps
+er = (2:1:26).';                 % (v x 1) column vector
+f  = (100:100:2000)*1e6;         % (1 x fNum)
+w  = 2*pi*f;
 
-    end
-   
-    i = i+1;
-    j=1;
-    
-end
+% Free-space wavelength (1 x fNum)
+lambda0 = c ./ f;                 % meters
+lambda0_in = lambda0 * 39.3701;   % inches
 
+% Velocity in soil (v x 1)
+v_soil = c ./ sqrt(er);
 
-
-
-% do al then do a if j + 1 i reset to 1 then loop break if j > v
-
-
-
-
-
-
-
-
-
+% Wavelength in soil (v x fNum)
+lambda_soil = v_soil * (1./f);        % meters
+lambda_soil_in = lambda_soil * 39.3701;
